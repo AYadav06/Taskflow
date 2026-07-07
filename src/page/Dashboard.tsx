@@ -1,7 +1,7 @@
 import React from 'react'
 
-import { Board } from '../components/Board'
-import Sidebar from '../components/Sidebar'
+import { Board } from '../components/Board/Board'
+import Sidebar from '../components/Sidebar/Sidebar'
 
 export const Dashboard = () => {
   return <>
@@ -9,7 +9,7 @@ export const Dashboard = () => {
      <aside className="w-72 border-r bg-slate-950 text-white">
     <Sidebar />
   </aside>
-   <main className="flex-1 overflow-x-auto bg-slate-100 p-6">
+   <main className="w-screen p-6">
     <Board />
   </main>
    </div>

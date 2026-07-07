@@ -8,8 +8,20 @@ import {
   Plus,
   ChevronLeft,
 } from "lucide-react";
+import { SidebarItem } from "./SidebarItem";
+import { ProjectItem } from "./ProjectItem";
+import { useState } from "react";
+import { AddProjectModel } from "../Models/AddProjectModel";
 
 export default function Sidebar() {
+  const [isProjectModelOpen,setIsProjectModelOpen]=useState(false);
+
+  const [projects,setProjects]=useState([
+    {id:crypto.randomUUID(),
+      name:"website builder",
+      color:"bg-violet-500"
+    },
+  ]);
   return (
     <aside className="flex h-screen w-72 flex-col bg-slate-950 text-white">
       {/* Logo */}
@@ -66,21 +78,26 @@ export default function Sidebar() {
             Projects
           </h2>
 
-          <button className="rounded-lg bg-slate-800 p-2 hover:bg-slate-700">
+          <button onClick={()=>setIsProjectModelOpen(true)}  className="rounded-lg bg-slate-800 p-2 hover:bg-slate-700">
             <Plus size={16} />
           </button>
         </div>
-
+        {isProjectModelOpen  && (
+          <AddProjectModel 
+          onCreate={(project)=>{
+            setProjects((prev) =>[...prev,project]);
+            setIsProjectModelOpen(false);
+          }}
+          onClose={()=>setIsProjectModelOpen(false)}
+          />
+        )
+        }
         <div className="space-y-3">
-          <ProjectItem color="bg-violet-500" name="Website Redesign" />
-
-          <ProjectItem color="bg-green-500" name="Mobile App" />
-
-          <ProjectItem color="bg-orange-500" name="Marketing Campaign" />
-
-          <ProjectItem color="bg-blue-500" name="Dashboard" />
-
-          <ProjectItem color="bg-pink-500" name="Personal" />
+          {projects.map((project)=>(
+            <ProjectItem key={project.id}
+            color={project.color}
+            name={project.name} />
+            ))}
         </div>
       </div>
 
@@ -103,47 +120,5 @@ export default function Sidebar() {
         </div>
       </div>
     </aside>
-  );
-}
-
-type SidebarItemProps = {
-  icon: React.ReactNode;
-  title: string;
-  active?: boolean;
-};
-
-function SidebarItem({
-  icon,
-  title,
-  active = false,
-}: SidebarItemProps) {
-  return (
-    <button
-      className={`flex w-full items-center gap-3 rounded-xl px-4 py-3 text-left transition ${
-        active
-          ? "bg-violet-600"
-          : "hover:bg-slate-800"
-      }`}
-    >
-      {icon}
-      <span>{title}</span>
-    </button>
-  );
-}
-
-type ProjectItemProps = {
-  color: string;
-  name: string;
-};
-
-function ProjectItem({
-  color,
-  name,
-}: ProjectItemProps) {
-  return (
-    <div className="flex cursor-pointer items-center gap-3 rounded-lg px-3 py-2 hover:bg-slate-800">
-      <div className={`h-3 w-3 rounded-full ${color}`} />
-      <span>{name}</span>
-    </div>
   );
 }
